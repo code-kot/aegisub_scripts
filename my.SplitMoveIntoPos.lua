@@ -65,7 +65,7 @@ function split_move_into_pos(subs, sel)
 
         -- get numbers from the string of params delimited by comma "826.929,613.5,933,334.5,2,526"
         local numbers = {}
-        for num in move_params:gmatch("[%d\\.]+") do
+        for num in move_params:gmatch("[-?%d\\.]+") do
             aegisub.debug.out("%s\n", num)
             table.insert(numbers, num)
         end
