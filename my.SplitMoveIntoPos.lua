@@ -36,6 +36,9 @@ function split_move_into_pos(subs, sel)
     local frames_per_segment = results.frames_per_segment
     local delete_original = results.delete_original
 
+    -- Reorder selected lines in a backward order, to prevent a new inserted line to change any unprocessed line number
+    table.sort(sel,function(a,b) return a>b end)
+
     for _, line_number in ipairs(sel) do
         local line = subs[line_number]
         if not line.class == "dialogue" then
